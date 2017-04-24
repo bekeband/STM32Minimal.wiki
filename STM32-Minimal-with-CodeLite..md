@@ -127,21 +127,22 @@ Right Click on CMSIS → Add an Existing File… → Open   system_stm32f1xx.c �
 $WorkspacePath)/../STM32Cube_FW_F1_V1.4.0/Drivers/CMSIS/Device/ST/STM32F1xx/Include, and $(WorkspacePath)/../STM32Cube_FW_F1_V1.4.0/Drivers/CMSIS/Include
 
 Build
-….
-Device/ST/STM32F1xx/Include/stm32f1xx.h:159:3: error: #error "Please select first the target STM32F1xx device used in your application (in stm32f1xx.h file)"
-  #error "Please select first the target STM32F1xx device used in your application (in stm32f1xx.h file)"
-….
-make: *** [All] Error 2
-====2 errors, 1 warnings====
+    ….
+    Device/ST/STM32F1xx/Include/stm32f1xx.h:159:3: error: #error "Please select first the target STM32F1xx 
+    device used in your application (in stm32f1xx.h file)"
+    #error "Please select first the target STM32F1xx device used in your application (in stm32f1xx.h file)"
+    ….
+    make: *** [All] Error 2
+    ====2 errors, 1 warnings====
 
 Device select symbol table locate in CubeF1 documentation's STM32CubeF1GettingStarted.pdf file Table 1. Macros for STM32F1 table. The STM32F103C8 macro is STM32F103xB. Define this macro!
 Right click on Project → Settings → Compiler → Preprocessors → add STM32F103xB symbol → OK.
 
-Mandatory compiler and linker options.
+# Mandatory compiler and linker options.
 The minimal compiler options are: -mthumb -mcpu=cortex-m3 -march=armv7-m
 The minimal linker options are: -Xlinker –gc-sections -mthumb -mcpu=cortex-m3 
 
-Adding hex and map and disasm file. (And we watch out these! Not mandatory, but useful.)
+# Adding hex and map and disasm file. (And we watch out these! Not mandatory, but useful.)
 Ifyou want to make hex file add the objcopy PostBuild function. Right click on Project → Settings → Post Build to “/usr/local/gcc_arm/arm-none-eabi-objcopy -O ihex $(IntermediateDirectory)/$(ProjectName).elf $(IntermediateDirectory)/$(ProjectName).hex” → OK!
 Even useful the disassemble of binary file. Add this line for this (if you want):  /usr/local/gcc_arm/arm-none-eabi-objdump -d -f $(IntermediateDirectory)/$(ProjectName).elf > $(IntermediateDirectory)/$(ProjectName).lst
 
