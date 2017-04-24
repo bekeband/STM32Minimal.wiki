@@ -46,10 +46,9 @@ The CMSIS dir I already inserted startup_stm32f101xb.s assembler file. (CMSIS �
 
 If we try build program we have below errors:
 
-...
-/bin/sh -c 'make -e -f  Makefile'
-----------Building project:[ FirstProject - Debug ]----------
-…
+    /bin/sh -c 'make -e -f  Makefile'
+    ----------Building project:[ FirstProject - Debug ]----------
+    …
 Templates_gcc_startup_stm32f101xb.s.o:(.text+0x0): undefined reference to `_sidata'
 …
 Templates_gcc_startup_stm32f101xb.s.o:(.text+0x4): undefined reference to `_sdata'
