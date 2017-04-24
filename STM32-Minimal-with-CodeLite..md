@@ -84,45 +84,43 @@ Create the main.c file and create empty main() procedure – src folder → righ
     ====2 errors, 0 warnings====
 
 Open STM32F103XB_FLASH.ld
-...
-**  project. This file may only be built (assembled or compiled and linked)
-**  using the Atollic TrueSTUDIO(R) product. The use of this file together
-**  with other tools than Atollic TrueSTUDIO(R) is not permitted.
-**
-*****************************************************************************
-*/
-The  STM32F103XB_FLASH.ld:29: “0”
-/* Entry Point */
-ENTRY(Reset_Handler)
-0
-/* Highest address of the user mode stack */
-_estack = 0x20004FFF;    /* end of RAM */
-…
+    ...
+    **  project. This file may only be built (assembled or compiled and linked)
+    **  using the Atollic TrueSTUDIO(R) product. The use of this file together
+    **  with other tools than Atollic TrueSTUDIO(R) is not permitted.
+    **
+    *****************************************************************************
+    */
+    The  STM32F103XB_FLASH.ld:29: “0”
+    /* Entry Point */
+    ENTRY(Reset_Handler)
+    0
+    /* Highest address of the user mode stack */
+    _estack = 0x20004FFF;    /* end of RAM */
+    …
 
-There are a syntact error, I don't know what does it mean, and what is reason? I thought this characters does not matter for Atollic compiler... (The “The use of this file together with other tools than Atollic TrueSTUDIO(R) is not permitted.” note does not permit use the original file nor.) 
+There are a syntact error, I don't know what does it mean, and what is reason? I think this characters does not matter for Atollic compiler... (The note of “The use of this file together with other tools than Atollic TrueSTUDIO(R) is not permitted.” does not permit use the original file nor.) 
 So I had copy the file to my project folder, and I selected out these “0” characters, then I overwritten the original path of linker script, and changed the file to link of my project linker virtual folder. (Else  often the linker script might be changed, or might be multiplication.)
 
-  
-
 But build our simple utility! Oops several errors again:
-...
+    ...
 
-(.text.Reset_Handler+0x26): undefined reference to `SystemInit'
-…
-eabi/lib/libc.a(lib_a-exit.o): In function `exit':
-exit.c:(.text.exit+0x2c): undefined reference to `_exit'
-collect2: error: ld returned 1 exit status
-FirstProject.mk:76: recipe for target 'Debug/FirstProject.elf' failed
-make[1]: *** [Debug/FirstProject.elf] Error 1
-make[1]: Leaving directory '/home/bekeband/CLWorkSpace/STM32Workspace/FirstProject'
-Makefile:4: recipe for target 'All' failed
-make: *** [All] Error 2
-====3 errors, 0 warnings====
+    (.text.Reset_Handler+0x26): undefined reference to `SystemInit'
+    …
+    eabi/lib/libc.a(lib_a-exit.o): In function `exit':
+    exit.c:(.text.exit+0x2c): undefined reference to `_exit'
+    collect2: error: ld returned 1 exit status
+    FirstProject.mk:76: recipe for target 'Debug/FirstProject.elf' failed
+    make[1]: *** [Debug/FirstProject.elf] Error 1
+    make[1]: Leaving directory '/home/bekeband/CLWorkSpace/STM32Workspace/FirstProject'
+    Makefile:4: recipe for target 'All' failed
+    make: *** [All] Error 2
+    ====3 errors, 0 warnings====
 
 The SystemInit is not surprize, because that places in further linked source.  The _exit is the standard procedure of C and we haven't necesseary now. You can enable garbage collection of unused input sections with -Xlinker –gc-sections (-Xlinker is annotate, that next parameter sounds for linker!). 
 The linker options are coming: -T $(ProjectPath)/STM32F103XB_FLASH.ld -Xlinker –gc-sections
 
- System init coming up, and setting minimal compiler options.
+#  System init coming up, and setting minimal compiler options.
 The SystemInit procedure locate into system_stm32f1xx.c file that includes the file!
 Right Click on CMSIS → Add an Existing File… → Open   system_stm32f1xx.c → OK
 , and add toinclude path
