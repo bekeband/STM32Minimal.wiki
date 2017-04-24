@@ -31,7 +31,7 @@ This is very simple, only we must select Settings → Build Settings table, and 
 
 After Open, the CodeLite ask the symbolic name of building set. We might leave the original opportunity. Finally show below:
 
-
+![](https://github.com/bekeband/images/blob/master/ShowARMGCC.png?raw=true)
 
 Make you some virtual folders (right button on project and floating menu → New Virtual Folder):
 CMSIS: system files the CMSIS. 
