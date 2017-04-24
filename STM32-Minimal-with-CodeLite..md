@@ -44,7 +44,7 @@ The CMSIS dir I already inserted startup_stm32f101xb.s assembler file. (CMSIS �
  
 # Compile the startup assembler file
 
-If we try build program we have below errors:
+If we try to build program we get below errors:
 
     /bin/sh -c 'make -e -f  Makefile'
     ----------Building project:[ FirstProject - Debug ]----------
@@ -59,28 +59,29 @@ If we try build program we have below errors:
     …
     (.text.Reset_Handler+0x26): undefined reference to `SystemInit'
     …
+    (.text.Reset_Handler+0x2e): undefined reference to `main'
+    ....
     Makefile:4: recipe for target 'All' failed
     make: *** [All] Error 2
     ====12 errors, 0 warnings====
 
-
-Made the main.c file and make empty main() procedure – src folder → right button → Add a New File → select c type file → main.c → OK. The main.c file may contain the int main() {return 0;} - 
-,
-then set linker ld script. For this right buttonon ptoject → settings → Linker options → Enter other options →
--T $WorkspacePath)/../STM32Cube_FW_F1_V1.4.0/Drivers/CMSIS/Device/ST/STM32F1xx\
+Create the main.c file and create empty main() procedure – src folder → right button → Add a New File → select c type file → main.c → OK. The main.c file may contain the int main() {return 0;} - 
+, then set linker ld script. For this right button of project → settings → Linker options → Enter other options → -T $WorkspacePath)/../STM32Cube_FW_F1_V1.4.0/Drivers/CMSIS/Device/ST/STM32F1xx\
 /Source/Templates/gcc/linker/STM32F103XB_FLASH.ld  → OK   
 (Naturally the path first part (till /Drivers) must be correspond to the copied STMCube files.)
 
-
  If we try again build program we have below errors:
 
-/bin/sh -c 'make -e -f  Makefile'
-----------Building project:[ FirstProject - Debug ]----------
-...
-/usr/local/gcc-arm-none-eabi-5_4-2016q3/bin/../lib/gcc/arm-none-eabi/5.4.1/../../../../arm-none-eabi/bin/ld:/home/bekeband/CLWorkSpace/STM32Workspace/../STM32Cube_FW_F1_V1.4.0/Drivers/CMSIS/Device/ST/STM32F1xx/Source/Templates/gcc/linker/STM32F103XB_FLASH.ld:29: syntax error
-...
-make: *** [All] Error 2
-====2 errors, 0 warnings====
+    /bin/sh -c 'make -e -f  Makefile'
+    ----------Building project:[ FirstProject - Debug ]----------
+    ...
+    /usr/local/gcc-arm-none-eabi-5_4-2016q3/bin/../lib/gcc/arm-none-eabi/5.4.1/../../../../arm-none 
+    eabi/bin/ld:/home/bekeband/CLWorkSpace/STM32Workspace/..
+    /STM32Cube_FW_F1_V1.4.0/Drivers/CMSIS/Device/ST/STM32F1xx/Source/Templates/gcc/linker
+    /STM32F103XB_FLASH.ld:29: syntax error
+    ...
+    make: *** [All] Error 2
+    ====2 errors, 0 warnings====
 
 Open STM32F103XB_FLASH.ld
 ...
