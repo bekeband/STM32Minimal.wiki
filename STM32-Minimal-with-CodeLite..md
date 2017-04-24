@@ -21,7 +21,7 @@ You can download the ST32F103XX CMSIS, and HAL driver from st homepage. We must 
 Make first project
 With CodeLite make the project for ex.: FirstProject (Use Others → non-code project template).
 
-![My Unicorn](article_images/FirstProject STM32/Screenshot from 2017-04-12 13-02-41.png).
+![My Unicorn](https://github.com/bekeband/article_images/FirstProject STM32/Screenshot from 2017-04-12 13-02-41.png).
 
 
 Then must be introduced to the IDE the gcc-arm toolchain. 
