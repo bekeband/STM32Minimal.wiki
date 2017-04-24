@@ -45,8 +45,8 @@ The CMSIS dir I already inserted startup_stm32f101xb.s assembler file. (CMSIS �
 # Compile the startup assembler file
 
 If we try build program we have below errors:
-...
-/bin/sh -c 'make -e -f  Makefile'
+
+/``bin/sh -c 'make -e -f  Makefile'
 ----------Building project:[ FirstProject - Debug ]----------
 …
 Templates_gcc_startup_stm32f101xb.s.o:(.text+0x0): undefined reference to `_sidata'
@@ -61,7 +61,7 @@ Templates_gcc_startup_stm32f101xb.s.o:(.text+0x10): undefined reference to `_ebs
 …
 Makefile:4: recipe for target 'All' failed
 make: *** [All] Error 2
-====12 errors, 0 warnings====
+====12 errors, 0 warnings====`
 
 Made the main.c file and make empty main() procedure – src folder → right button → Add a New File → select c type file → main.c → OK. The main.c file may contain the int main() {return 0;} - 
 ,
