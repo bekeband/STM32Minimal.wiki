@@ -27,7 +27,7 @@ With CodeLite make the project for ex.: FirstProject (Use Others → non-code pr
 Then must be introduced to the IDE the gcc-arm toolchain. 
 This is very simple, only we must select Settings → Build Settings table, and insert a new builder (green + button), and must set the working directory.  
 
-
+![](https://github.com/bekeband/images/blob/master/InsertARMGCC.png?raw=true)
 
 After Open, the CodeLite ask the symbolic name of building set. We might leave the original opportunity. Finally show below:
 
