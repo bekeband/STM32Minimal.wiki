@@ -34,21 +34,17 @@ After Open, the CodeLite ask the symbolic name of building set. We might leave t
 ![](https://github.com/bekeband/images/blob/master/ShowARMGCC.png?raw=true)
 
 Make you some virtual folders (right button on project and floating menu → New Virtual Folder):
-CMSIS: system files the CMSIS. 
-src: my project files will be linked here,
-linker: for the linker files. No matter, only easy readable.
-HAL: HAL driver files.  HAL files will linked here.
+* CMSIS: system files the CMSIS.
+* src: my project files will be linked here,
+* linker: for the linker files. No matter, only easy readable.
+* HAL: HAL driver files.  HAL files will linked here.
 
 
 The CMSIS dir I already inserted startup_stm32f101xb.s assembler file. (CMSIS → Right button→ Add an Existing File… → Select from list → OK) 
  
-Compile the startup assembler file
+# Compile the startup assembler file
 
-Let's try compile startup_stm32f103xb.s file!
-
-… ====0 errors, 0 warnings====
-
-, and if we try build program we have below errors:
+If we try build program we have below errors:
 ...
 /bin/sh -c 'make -e -f  Makefile'
 ----------Building project:[ FirstProject - Debug ]----------
