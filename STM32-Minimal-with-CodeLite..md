@@ -168,26 +168,26 @@ This is include path's dialog.
 
 
 The Systick interrupt procedure - used to HAL_Delay - demand that we must be defined the Systick interrupt handler. The handler contains simple code and we might be write into main.c file.
-void SysTick_Handler(void)
-{
-  HAL_IncTick();
-}
+    void SysTick_Handler(void)
+    {
+       HAL_IncTick();
+    }
 
 Build program!
 
- #include "stm32f1xx_hal_conf.h"
+     #include "stm32f1xx_hal_conf.h"
                                 ^
-….
-====2 errors, 1 warnings====
+    ….
+    ====2 errors, 1 warnings====
 As you can see the compiler does not found the hal configuration file. Furtunately the HAL provider provide for our a configuration template file (called stm32f1xx_hal_conf_template.h), whitch we can copy and rename to our source place. Include this file to include virtual folder as well, for easy handling.
 Let's look around in the header file!
 The inportant define is the HSE_VALUE that 8000000 (not defined  USE_STM3210C_EVAL), this still appropriate for our STM32F103C8T8 minimal board. Since we have not STM3210C_EVAL and we will not use, remove this define, and write the direct HSE value. 
 The rest of contents in file are not important now.
-….
-#if !defined  (HSE_VALUE) 
-  #define HSE_VALUE    ((uint32_t)8000000) /*!< Value of the External oscillator in Hz */
-#endif /* HSE_VALUE */
-….
+    ….
+    #if !defined  (HSE_VALUE) 
+      #define HSE_VALUE    ((uint32_t)8000000) /*!< Value of the External oscillator in Hz */
+    #endif /* HSE_VALUE */
+    ….
 
 
 
@@ -196,92 +196,92 @@ So the whole main program is:
 
 
 
-/* The indicator LED connect to C port 13-th PIN */
+    /* The indicator LED connect to C port 13-th PIN */
 
-#include "stm32f1xx_hal.h"
-/* MACRO for LED ON-OFF functions */
-#define IND_LED_ON()		HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET)
-#define IND_LED_OFF()		HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET)
+    #include "stm32f1xx_hal.h"
+    /* MACRO for LED ON-OFF functions */
+    #define IND_LED_ON()		HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET)
+    #define IND_LED_OFF()		HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET)
 
-/* We must be defined the SysTick handler, because the HAL library does not 
- * define 'standard' Systick handler, so the Systick interrupt procedure goes 
- * to infinity cycle.  
- * */
+    /* We must be defined the SysTick handler, because the HAL library does not 
+     * define 'standard' Systick handler, so the Systick interrupt procedure goes 
+     * to infinity cycle.  
+     * */
  
-void SysTick_Handler(void)
-{
-  HAL_IncTick();
-}
+    void SysTick_Handler(void)
+    {
+      HAL_IncTick();
+    }
 
-/**
- System Clock, and osc configuration for 8000000 Hz Minimal STM 32 board.
-  */
-void SystemClock_Config(void)
-{
-  RCC_ClkInitTypeDef clkinitstruct = {0};
-  RCC_OscInitTypeDef oscinitstruct = {0};
+    /**
+     System Clock, and osc configuration for 8000000 Hz Minimal STM 32 board.
+      */
+    void SystemClock_Config(void)
+    {
+      RCC_ClkInitTypeDef clkinitstruct = {0};
+      RCC_OscInitTypeDef oscinitstruct = {0};
   
-  /* Enable HSE Oscillator and activate PLL with HSE as source */
-  oscinitstruct.OscillatorType  = RCC_OSCILLATORTYPE_HSE;
-  oscinitstruct.HSEState        = RCC_HSE_ON;
-  oscinitstruct.HSEPredivValue  = RCC_HSE_PREDIV_DIV1;
-  oscinitstruct.PLL.PLLState    = RCC_PLL_ON;
-  oscinitstruct.PLL.PLLSource   = RCC_PLLSOURCE_HSE;
-  oscinitstruct.PLL.PLLMUL      = RCC_PLL_MUL9;
-  if (HAL_RCC_OscConfig(&oscinitstruct)!= HAL_OK)
-  {
-    /* Initialization Error */
-    while(1);
-  }
+      /* Enable HSE Oscillator and activate PLL with HSE as source */
+      oscinitstruct.OscillatorType  = RCC_OSCILLATORTYPE_HSE;
+      oscinitstruct.HSEState        = RCC_HSE_ON;
+      oscinitstruct.HSEPredivValue  = RCC_HSE_PREDIV_DIV1;
+      oscinitstruct.PLL.PLLState    = RCC_PLL_ON;
+      oscinitstruct.PLL.PLLSource   = RCC_PLLSOURCE_HSE;
+      oscinitstruct.PLL.PLLMUL      = RCC_PLL_MUL9;
+      if (HAL_RCC_OscConfig(&oscinitstruct)!= HAL_OK)
+      {
+        /* Initialization Error */
+        while(1);
+      }
 
-  /* Select PLL as system clock source and configure the HCLK, PCLK1 and PCLK2 
-     clocks dividers */
-  clkinitstruct.ClockType = (RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2);
-  clkinitstruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
-  clkinitstruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
-  clkinitstruct.APB2CLKDivider = RCC_HCLK_DIV1;
-  clkinitstruct.APB1CLKDivider = RCC_HCLK_DIV2;  
-  if (HAL_RCC_ClockConfig(&clkinitstruct, FLASH_LATENCY_2)!= HAL_OK)
-  {
-    /* Initialization Error */
-    while(1);
-  }
-}
+      /* Select PLL as system clock source and configure the HCLK, PCLK1 and PCLK2 
+         clocks dividers */
+      clkinitstruct.ClockType = (RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2);
+      clkinitstruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+      clkinitstruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+      clkinitstruct.APB2CLKDivider = RCC_HCLK_DIV1;
+      clkinitstruct.APB1CLKDivider = RCC_HCLK_DIV2;  
+      if (HAL_RCC_ClockConfig(&clkinitstruct, FLASH_LATENCY_2)!= HAL_OK)
+      {
+        /* Initialization Error */
+        while(1);
+      }
+    }
 
-/* @brief  Indicator LED port configuration.
- * The indicatorLED is PC port 13-th pin.*/
-void InitIndicatorLED()
-{
-  GPIO_InitTypeDef  gpioinitstruct = {0};
-	/* C port clock enable */
-  __HAL_RCC_GPIOC_CLK_ENABLE();
+    /* @brief  Indicator LED port configuration.
+     * The indicatorLED is PC port 13-th pin.*/
+    void InitIndicatorLED()
+    {
+      GPIO_InitTypeDef  gpioinitstruct = {0};
+	    /* C port clock enable */
+      __HAL_RCC_GPIOC_CLK_ENABLE();
 
-  /* configure LED port GPI/O */
-  gpioinitstruct.Pin        = GPIO_PIN_13;
-  gpioinitstruct.Mode       = GPIO_MODE_OUTPUT_PP;
-  gpioinitstruct.Speed      = GPIO_SPEED_FREQ_HIGH;
-  HAL_GPIO_Init(GPIOC, &gpioinitstruct);
-  IND_LED_OFF();
-}
+      /* configure LED port GPI/O */
+      gpioinitstruct.Pin        = GPIO_PIN_13;
+      gpioinitstruct.Mode       = GPIO_MODE_OUTPUT_PP;
+      gpioinitstruct.Speed      = GPIO_SPEED_FREQ_HIGH;
+      HAL_GPIO_Init(GPIOC, &gpioinitstruct);
+      IND_LED_OFF();
+    }
 
-int main()
-{
-	HAL_Init();
-	SystemClock_Config();
-	InitIndicatorLED();
-	while (1)
-	{	/* Blinking LED */
-		IND_LED_ON();
-		/*First LED on. If on the LED we are sure that program reached this point. */
-		HAL_Delay(500);
-		/* 50 percent duty cycle LED lighting. If we took any mistake of clock, we 
-		wiil seen any half-light cindering or something else. */
-		IND_LED_OFF();
-		HAL_Delay(500);
-	}		
+    int main()
+    {
+	    HAL_Init();
+	    SystemClock_Config();
+	    InitIndicatorLED();
+	    while (1)
+	    {	/* Blinking LED */
+		    IND_LED_ON();
+		    /*First LED on. If on the LED we are sure that program reached this point. */
+		    HAL_Delay(500);
+		    /* 50 percent duty cycle LED lighting. If we took any mistake of clock, we 
+		    will seen any half-light cindering or something else. */
+		    IND_LED_OFF();
+		    HAL_Delay(500);
+	    }		
 	
-	return 0;
-}
+	    return 0;
+    }
 
 Build the program!
 ….
