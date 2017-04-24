@@ -196,6 +196,8 @@ The rest of contents in file are not important now.
 
 So the whole main program is:
 
+
+
 /* The indicator LED connect to C port 13-th PIN */
 
 #include "stm32f1xx_hal.h"
@@ -214,20 +216,7 @@ void SysTick_Handler(void)
 }
 
 /**
-  * @brief  System Clock Configuration
-  *         The system Clock is configured as follow : 
-  *            System Clock source            = PLL (HSE)
-  *            SYSCLK(Hz)                     = 72000000
-  *            HCLK(Hz)                       = 72000000
-  *            AHB Prescaler                  = 1
-  *            APB1 Prescaler                 = 2
-  *            APB2 Prescaler                 = 1
-  *            HSE Frequency(Hz)              = 8000000
-  *            HSE PREDIV1                    = 1
-  *            PLLMUL                         = 9
-  *            Flash Latency(WS)              = 2
-  * @param  None
-  * @retval None
+ System Clock, and osc configuration for 8000000 Hz Minimal STM 32 board.
   */
 void SystemClock_Config(void)
 {
