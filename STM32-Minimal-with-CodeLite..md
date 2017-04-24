@@ -18,10 +18,10 @@ After the CodeLite IDE install, make the workspace, and first project directory.
 /home/bekeband/CLWorkSpace
 You can download the ST32F103XX CMSIS, and HAL driver from st homepage. We must have to free register in st.com. The STM32Cube_FW_F1_V1.4.0 I unzipped and copied to my CLWorkSpace directory, but tis is not mandatory. 
 
-Make first project
+# Make first project
 With CodeLite make the project for ex.: FirstProject (Use Others → non-code project template).
 
-images/OpenProject.png
+![](https://github.com/bekeband/images/blob/master/OpenProject.png?raw=true)
 
 
 Then must be introduced to the IDE the gcc-arm toolchain. 
