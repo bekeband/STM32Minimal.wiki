@@ -1,1 +1,1 @@
-Welcome to the STM32Minimal wiki!
+STM32 Minimal. Programming STM32 Minimal systems for beginners.
