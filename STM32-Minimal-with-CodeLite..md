@@ -334,4 +334,7 @@ Load and write flash memory the program:
 
 And (I hope) LED is blinking.
 # Summary
+For success you may you should pay attention theese things:
+* Compiler and linker options: It is not enough to define cpu, and architecture the compiler but define also linker. If you not defined to linker the -mcpu=cortex-m3 -march=armv7-m, then the linker will linking not appropriate c library.
+* You must define systick interrupt handler, because the startup_stm32f103xb.s file the Systick_handler overdefined the default handler (infiniti loop).
 
