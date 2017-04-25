@@ -288,17 +288,18 @@ So the whole main program is:
     }
 
 Build the program!
-….
-make[1]: Entering directory '/home/bekeband/CLWorkSpace/STM32Workspace/FirstProject'
-Executing Post Build commands ...
-/usr/local/gcc_arm/arm-none-eabi-objcopy -O ihex ./Debug/FirstProject.elf ./Debug/FirstProject.hex
-/usr/local/gcc_arm/arm-none-eabi-size ./Debug/FirstProject.elf
-   text	   data	    bss	    dec	    hex	filename
-  10640	   1084	   1568	  13292	   33ec	./Debug/FirstProject.elf
-/usr/local/gcc_arm/arm-none-eabi-objdump -d -f ./Debug/FirstProject.elf > ./Debug/FirstProject.lst
-Done
-make[1]: Leaving directory '/home/bekeband/CLWorkSpace/STM32Workspace/FirstProject'
-====0 errors, 0 warnings====
+
+    make[1]: Leaving directory '/home/bekeband/CLWorkSpace/STM32Workspace/FirstProject'
+    make[1]: Entering directory '/home/bekeband/CLWorkSpace/STM32Workspace/FirstProject'
+    Executing Post Build commands ...
+    /usr/local/gcc_arm/arm-none-eabi-objcopy -O ihex ./Debug/FirstProject.elf ./Debug/FirstProject.hex
+    /usr/local/gcc_arm/arm-none-eabi-size ./Debug/FirstProject.elf
+      text	   data	    bss	    dec	    hex	filename
+      10640	   1084	   1568	  13292	   33ec	./Debug/FirstProject.elf
+    /usr/local/gcc_arm/arm-none-eabi-objdump -d -f ./Debug/FirstProject.elf > ./Debug/FirstProject.lst
+    Done
+    make[1]: Leaving directory '/home/bekeband/CLWorkSpace/STM32Workspace/FirstProject'
+    ====0 errors, 0 warnings====
 
 Let's try the program!
 Make the below unveiled openocd.cfg file to Project directory:
