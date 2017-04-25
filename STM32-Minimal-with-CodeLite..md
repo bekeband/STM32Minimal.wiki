@@ -1,5 +1,3 @@
-Let's have a try the STM32F103C8T8 minimal board with the ILI9341 hearted 2,4 inches LCD display from e-bay, and SPI SD card slot, and SPI touch IC XPT2046!
-
 
 ## First Step: Indicator LED blinking on STM32F103C8 minimal board
 
