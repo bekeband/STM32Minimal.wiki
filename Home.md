@@ -1,1 +1,1 @@
-STM32 Minimal. Programming STM32 Minimal systems for beginners.
+STM32 Minimal. Programming STM32 Minimal systems for beginners. We are goint to start from base - a minimal STM32 board blinker program - to compound program with TFT controller and SD card reader. 
