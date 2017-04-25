@@ -180,11 +180,11 @@ The Systick interrupt procedure - used to HAL_Delay - demand that we must be def
 
 Build program!
 
+    fatal error: stm32f1xx_hal_conf.h: No such file or directory
      #include "stm32f1xx_hal_conf.h"
-                                ^
-    ….
-    ====2 errors, 1 warnings====
+
 As you can see the compiler does not found the hal configuration file. Furtunately the HAL provider provide for our a configuration template file (called stm32f1xx_hal_conf_template.h), whitch we can copy and rename to our source place. Include this file to include virtual folder as well, for easy handling.
+
 Let's look around in the header file!
 The inportant define is the HSE_VALUE that 8000000 (not defined  USE_STM3210C_EVAL), this still appropriate for our STM32F103C8T8 minimal board. Since we have not STM3210C_EVAL and we will not use, remove this define, and write the direct HSE value. 
 The rest of contents in file are not important now.
