@@ -187,7 +187,7 @@ As you can see the compiler does not found the hal configuration file. Furtunate
 
 ![Total project](https://github.com/bekeband/images/blob/master/TotalProject.png?raw=true)
 
-Let's look around in the header file!
+Let's look around in the stm32f1xx_hal_con.h header file!
 The inportant define is the HSE_VALUE that 8000000 (not defined  USE_STM3210C_EVAL), this still appropriate for our STM32F103C8T8 minimal board. Since we have not STM3210C_EVAL and we will not use, remove this define, and write the direct HSE value. 
 The rest of contents in file are not important now.
     ….
