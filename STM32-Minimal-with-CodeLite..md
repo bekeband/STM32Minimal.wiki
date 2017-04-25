@@ -185,6 +185,8 @@ Build program!
 
 As you can see the compiler does not found the hal configuration file. Furtunately the HAL provider provide for our a configuration template file (called stm32f1xx_hal_conf_template.h), whitch we can copy and rename to our source place. Include this file to include virtual folder as well, for easy handling.
 
+![Total project](https://github.com/bekeband/images/blob/master/TotalProject.png?raw=true)
+
 Let's look around in the header file!
 The inportant define is the HSE_VALUE that 8000000 (not defined  USE_STM3210C_EVAL), this still appropriate for our STM32F103C8T8 minimal board. Since we have not STM3210C_EVAL and we will not use, remove this define, and write the direct HSE value. 
 The rest of contents in file are not important now.
@@ -193,9 +195,6 @@ The rest of contents in file are not important now.
       #define HSE_VALUE    ((uint32_t)8000000) /*!< Value of the External oscillator in Hz */
     #endif /* HSE_VALUE */
     ….
-
-
-
 
 So the whole main program is:
 
