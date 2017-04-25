@@ -331,6 +331,8 @@ Load and write flash memory the program:
     wrote 12288 bytes from file Debug/FirstProject.elf in 0.788076s (15.227 KiB/s)
     >
 , then run the program:
-> reset run
+    > reset run
 
 And (I hope) LED is blinking.
+# Summary
+
