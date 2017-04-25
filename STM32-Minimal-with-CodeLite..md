@@ -86,24 +86,24 @@ Create the main.c file and create empty main() procedure – src folder → righ
     make: *** [All] Error 2
     ====2 errors, 0 warnings====
 
-Open STM32F103XB_FLASH.ld
-     ...
-     **  project. This file may only be built (assembled or compiled and linked)
-     **  using the Atollic TrueSTUDIO(R) product. The use of this file together
-     **  with other tools than Atollic TrueSTUDIO(R) is not permitted.
-     **
-     *****************************************************************************
-     */
-     The  STM32F103XB_FLASH.ld:29: “0”
-     /* Entry Point */
-     ENTRY(Reset_Handler)
-     0
-     /* Highest address of the user mode stack */
-     _estack = 0x20004FFF;    /* end of RAM */
-     …
+Open STM32F103XB_FLASH.ld:
 
-There are a syntact error, I don't know what does it mean, and what is reason? I think this characters does not matter for Atollic compiler... (The note of “The use of this file together with other tools than Atollic TrueSTUDIO(R) is not permitted.” does not permit use the original file nor.) 
-So I had copy the file to my project folder, and I selected out these “0” characters, then I overwritten the original path of linker script, and changed the file to link of my project linker virtual folder. (Else  often the linker script might be changed, or might be multiplication.)
+    **  (c)Copyright Atollic AB.
+    **  You may use this file as-is or modify it according to the needs of your
+    **  project. This file may only be built (assembled or compiled and linked)
+    **  using the Atollic TrueSTUDIO(R) product. The use of this file together
+    **  with other tools than Atollic TrueSTUDIO(R) is not permitted.
+    **
+    *****************************************************************************
+    */
+     0
+    /* Entry Point */
+    ENTRY(Reset_Handler)
+
+
+THE '0' character(s) is the reason(s) of the syntact error(s). I don't know what does it mean, and what is reason? I think this characters does not matter for Atollic compiler... (The note of “The use of this file together with other tools than Atollic TrueSTUDIO(R) is not permitted.” does not permit use the original file nor.) 
+So I had copy the file to my project folder, and I selected out these “0” characters, then I overwritten the original path of linker script, and changed the file to link of my project linker virtual folder. My linker script option is: -T $(ProjectPath)/STM32F103XB_FLASH.ld 
+(Else  often the linker script might be changed, or might be multiplication.)
 
 But build our simple utility! Oops several errors again:
     ...
@@ -121,12 +121,13 @@ But build our simple utility! Oops several errors again:
     ====3 errors, 0 warnings====
 
 The SystemInit is not surprize, because that places in further linked source.  The _exit is the standard procedure of C and we haven't necesseary now. You can enable garbage collection of unused input sections with -Xlinker –gc-sections (-Xlinker is annotate, that next parameter sounds for linker!). 
+
 The linker options are coming: -T $(ProjectPath)/STM32F103XB_FLASH.ld -Xlinker –gc-sections
 
 #  System init coming up, and setting minimal compiler options.
 The SystemInit procedure locate into system_stm32f1xx.c file that includes the file!
 Right Click on CMSIS → Add an Existing File… → Open   system_stm32f1xx.c → OK
-, and add toinclude path
+, and add to include path
 $WorkspacePath)/../STM32Cube_FW_F1_V1.4.0/Drivers/CMSIS/Device/ST/STM32F1xx/Include, and $(WorkspacePath)/../STM32Cube_FW_F1_V1.4.0/Drivers/CMSIS/Include
 
 Build
@@ -158,7 +159,7 @@ The map file also useful to debug, and optimize therefore set it, add the linker
 
 Furthermore it is good idea to create int my project window a virtual folder – for example name as called Debug - of watching theese files. 
 
-Insert HAL functions
+# Insert HAL functions
 At now the simple pupose of this guide the LED blinker program. Of course we must have adding files and its file's header include path. (….STM32Cube_FW_F1_V1.4.0/Drivers/STM32F1xx_HAL_Driver/Inc)
 We will need necesseary the 
 1. stm32f1xx_hal.c		( HAL_Tick, HAL_Init procedures)
@@ -168,7 +169,7 @@ We will need necesseary the
 Add theese files link to HAL virtual folder. 
 
 This is include path's dialog.
-
+![Include path dialog](https://github.com/bekeband/images/blob/master/IncludePathDialog.png?raw=true)
 
 The Systick interrupt procedure - used to HAL_Delay - demand that we must be defined the Systick interrupt handler. The handler contains simple code and we might be write into main.c file.
     void SysTick_Handler(void)
