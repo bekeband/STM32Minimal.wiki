@@ -302,14 +302,15 @@ Build the program!
     ====0 errors, 0 warnings====
 
 Let's try the program!
-Make the below unveiled openocd.cfg file to Project directory:
+Make the below wroted openocd.cfg file to Project directory:
 
-source [find interface/stlink-v2.cfg]
-source [find target/stm32f1x.cfg]
+    source [find interface/stlink-v2.cfg]
+    source [find target/stm32f1x.cfg]
 
 , then plug in the stlink-v2 board with STM32 minimal board, and start openocd program from command line, then start in an another terminal a telnet command: telnet localhost 4444
 We might look something below
 
+![Start openocd program](https://github.com/bekeband/images/blob/master/StartOpenocd.png?raw=true)
 
 reset halt
 stm32f1x.cpu: target state: halted
