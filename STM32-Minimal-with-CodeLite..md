@@ -16,11 +16,10 @@ guide on metal house, because there are less two alternative of connecting.
 
 # Preliminary
 Mini STLINK you can success connected if you follow the good [STLINK for STM32](https://github.com/rogerclarkmelbourne/Arduino_STM32/wiki/Programming-an-STM32F103XXX-with-a-generic-%22ST-Link-V2%22-programmer-from-Linux) guide from Roger Clark. 
-This guide embed instructions the openocd download and install as well! Naturally you must an arm c compiler for example GNU Tools for ARM Embedded Processors 5. Thats you can download from https://launchpad.net/gcc-arm-embedded/+download 
-We have one more step download the STM32 HAL and CMSIS driver from st site.  
+This guide embed instructions the openocd download and install as well! Naturally you must an arm c compiler for example GNU Tools for ARM Embedded Processors 5. Thats you can download from https://launchpad.net/gcc-arm-embedded/+download   
 After the [CodeLite](http://codelite.org/LiteEditor/Repositories) IDE install, make the workspace, and first project directory.  My workspace directory is:
 $HOME/CLWorkSpace
-You can download the ST32F103XX CMSIS, and HAL driver from [st](http://www.st.com/content/st_com/en/products/embedded-software/mcus-embedded-software/stm32-embedded-software/stm32cube-embedded-software/stm32cubef1.html) homepage. We must have to free register in st.com. The STM32Cube_FW_F1_V1.4.0 I unzipped and copied to my CLWorkSpace directory, but this is not mandatory. 
+We have one more step download the STM32 HAL and CMSIS driver from st site, whitch You can download the ST32F103XX CMSIS, and HAL driver from [st](http://www.st.com/content/st_com/en/products/embedded-software/mcus-embedded-software/stm32-embedded-software/stm32cube-embedded-software/stm32cubef1.html) homepage. We must have to free register in st.com. The STM32Cube_FW_F1_V1.4.0 I unzipped and copied to my CLWorkSpace directory, but this is not mandatory. 
 
 # Make first project
 With CodeLite make the project for ex.: FirstProject (Use Others → non-code project template).
