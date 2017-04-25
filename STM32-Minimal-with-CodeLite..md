@@ -174,7 +174,7 @@ This is include path's dialog.
 The Systick interrupt procedure - used to HAL_Delay - demand that we must be defined the Systick interrupt handler. The handler contains simple code and we might be write into main.c file.
     void SysTick_Handler(void)
     {
-       HAL_IncTick();
+      HAL_IncTick();
     }
 
 Build program!
