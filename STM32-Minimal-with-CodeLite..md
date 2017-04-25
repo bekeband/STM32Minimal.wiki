@@ -87,20 +87,20 @@ Create the main.c file and create empty main() procedure – src folder → righ
     ====2 errors, 0 warnings====
 
 Open STM32F103XB_FLASH.ld
-    ...
-    **  project. This file may only be built (assembled or compiled and linked)
-    **  using the Atollic TrueSTUDIO(R) product. The use of this file together
-    **  with other tools than Atollic TrueSTUDIO(R) is not permitted.
-    **
-    *****************************************************************************
-    */
-    The  STM32F103XB_FLASH.ld:29: “0”
-    /* Entry Point */
-    ENTRY(Reset_Handler)
-    0
-    /* Highest address of the user mode stack */
-    _estack = 0x20004FFF;    /* end of RAM */
-    …
+     ...
+     **  project. This file may only be built (assembled or compiled and linked)
+     **  using the Atollic TrueSTUDIO(R) product. The use of this file together
+     **  with other tools than Atollic TrueSTUDIO(R) is not permitted.
+     **
+     *****************************************************************************
+     */
+     The  STM32F103XB_FLASH.ld:29: “0”
+     /* Entry Point */
+     ENTRY(Reset_Handler)
+     0
+     /* Highest address of the user mode stack */
+     _estack = 0x20004FFF;    /* end of RAM */
+     …
 
 There are a syntact error, I don't know what does it mean, and what is reason? I think this characters does not matter for Atollic compiler... (The note of “The use of this file together with other tools than Atollic TrueSTUDIO(R) is not permitted.” does not permit use the original file nor.) 
 So I had copy the file to my project folder, and I selected out these “0” characters, then I overwritten the original path of linker script, and changed the file to link of my project linker virtual folder. (Else  often the linker script might be changed, or might be multiplication.)
