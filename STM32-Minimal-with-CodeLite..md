@@ -308,27 +308,28 @@ Make the below wroted openocd.cfg file to Project directory:
     source [find target/stm32f1x.cfg]
 
 , then plug in the stlink-v2 board with STM32 minimal board, and start openocd program from command line, then start in an another terminal a telnet command: telnet localhost 4444
-We might look something below
+
+We might look something below:
 
 ![Start openocd program](https://github.com/bekeband/images/blob/master/StartOpenocd.png?raw=true)
+Stop the program running.
+    reset halt
+    stm32f1x.cpu: target state: halted
+    target halted due to debug-request, current mode: Thread 
+    xPSR: 0x01000000 pc: 0x08002720 msp: 0x20004ffc
+    > 
 
-reset halt
-stm32f1x.cpu: target state: halted
-target halted due to debug-request, current mode: Thread 
-xPSR: 0x01000000 pc: 0x08002720 msp: 0x20004ffc
-> 
+Load and write flash memory the program:
 
-Load the program:
-
-flash write_image erase Debug/FirstProject.elf
-auto erase enabled
-device id = 0x20036410
-flash size = 64kbytes
-stm32f1x.cpu: target state: halted
-target halted due to breakpoint, current mode: Thread 
-xPSR: 0x61000000 pc: 0x2000003a msp: 0x20004ffc
-wrote 12288 bytes from file Debug/FirstProject.elf in 0.777182s (15.440 KiB/s)
-> 
+    >flash write_image erase Debug/FirstProject.elf
+    auto erase enabled
+    device id = 0x20036410
+    flash size = 64kbytes
+    stm32f1x.cpu: target state: halted
+    target halted due to breakpoint, current mode: Thread 
+    xPSR: 0x61000000 pc: 0x2000003a msp: 0x20004ffc
+    wrote 12288 bytes from file Debug/FirstProject.elf in 0.788076s (15.227 KiB/s)
+    >
 , then run the program:
 > reset run
 
