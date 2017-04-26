@@ -1,0 +1,2 @@
+# Interrupt handlers
+The interrupt, and exceptions handlers very important for programs, because an unexpected exception runs to infinity cycle the program running. We can't know when stopped the program, what did run the wrong, etc. We have still an "unused" LED on the Minimal board (maybe not too "minimal"). We are going to use this to error indicator.   
