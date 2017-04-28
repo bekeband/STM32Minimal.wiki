@@ -7,3 +7,9 @@ The default fault exception handlers we have not call default handler, (infiniti
       {
 	      error_number = NMI_NUMBER;
       } ......
+
+# Try it throw the divide by zero. 
+Write the little "amazing" program below to try the error exception:
+
+      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_13, 15 / 0); 
+Due compile we have got an division by zero warning.
