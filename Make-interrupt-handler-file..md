@@ -2,3 +2,7 @@
 The interrupt, and exceptions handlers very important for programs, because an unexpected exception runs to infinity cycle the program running. We can't know when stopped the program, what did run the wrong, etc. We have still an "unused" LED on the Minimal board (maybe not too "minimal"). We are going to use this to error indicator.   This is a very simple manner for error indicate, in systems that is not used display, or if system into init state where display is not initialized while. The Tick Init procedure to flash the indicator LED ($error_number times), then leaves the gap between two blinking series. In normal mode the led blinks 1 times. The exception handling we can set the error_number variable propriete on the error features. 
 # Fault exception handlers.
 The default fault exception handlers we have not call default handler, (infiniti loop) we indicate the error and we hope, will all right turn.
+     void NMI_Handler(void)
+     {
+	   error_number = NMI_NUMBER;
+     } ......
