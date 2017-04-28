@@ -12,4 +12,5 @@ The default fault exception handlers we have not call default handler, (infiniti
 Write the little "amazing" program below to try the error exception:
 
       HAL_GPIO_WritePin(GPIOA, GPIO_PIN_13, 15 / 0); 
-Due compile we have got an division by zero warning.
+
+In compile time we have got an 'division by zero' warning, but we won't treat it. As load and run the program the LED (oops!) blinking 1 (normal running).  
