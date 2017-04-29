@@ -14,7 +14,8 @@ Write the little "amazing" program below to try the error exception:
       HAL_GPIO_WritePin(GPIOA, GPIO_PIN_13, 15 / 0); 
 
 In compile time we have got an 'division by zero' warning, but we won't treat it. 
-As load and run the program the LED (oops!) blinking 1 (normal running). As this reason, that (a bit surprise) we can setting the division by zero watch features, and default state is unchecked!! In debugger try the next sequence:
+As load and run the program the LED (oops!) blinking 1 (normal running). As this reason, that (a bit surprise) we can setting the division by zero watch features, and default state is unchecked!! (I would not imagine before 30 years ago...) 
+In debugger try the next sequence:
 
     monitor reset init
     stm32f1x.cpu: target state: halted
