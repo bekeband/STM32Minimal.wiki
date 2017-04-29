@@ -1,9 +1,10 @@
 
 ## First Step: Indicator LED blinking on STM32F103C8 minimal board
 
-
+(This Chapter will be long, because I would like that we reaching a downloadable, and runnable blinking program. )
 
 # Preliminary
+
 Mini STLINK you can success connected if you follow the good [STLINK for STM32](https://github.com/rogerclarkmelbourne/Arduino_STM32/wiki/Programming-an-STM32F103XXX-with-a-generic-%22ST-Link-V2%22-programmer-from-Linux) guide from Roger Clark. 
 This guide embed instructions the openocd download and install as well! Naturally you must an arm c compiler for example GNU Tools for ARM Embedded Processors 5. Thats you can download from https://launchpad.net/gcc-arm-embedded/+download   
 After the [CodeLite](http://codelite.org/LiteEditor/Repositories) IDE install, make the workspace, and first project directory.  My workspace directory is:
