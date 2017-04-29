@@ -6,3 +6,5 @@ Devices:
 1. Mini ST-Link V2 Stlink Emulator Downloader Programming STM8 STM32 w/ Metal Shell. Note! Check the connect 
 guide on metal house, because there are less two alternative of connecting.
 2. STM32F103C8T6 STM32 Mini System Development Board Module
+
+I hope as soon come back my computer, and I can continue the involving in Eclipse... 
