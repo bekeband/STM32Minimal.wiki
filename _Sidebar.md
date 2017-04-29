@@ -1,0 +1,1 @@
+[SIDE](https://github.com/bekeband/STM32Minimal/wiki/Gdb-debugger.)
