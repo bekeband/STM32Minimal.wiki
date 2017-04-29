@@ -7,4 +7,4 @@ Devices:
 guide on metal house, because there are less two alternative of connecting.
 2. STM32F103C8T6 STM32 Mini System Development Board Module
 
-I hope as soon come back my computer, and I can continue the involving in Eclipse... 
+I hope will get back my computer, and I can continue the involving in Eclipse as soon... At till: Viva CodeLite!!
