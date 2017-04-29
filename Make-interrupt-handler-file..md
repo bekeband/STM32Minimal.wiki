@@ -21,3 +21,6 @@ As load and run the program the LED (oops!) blinking 1 (normal running). As this
     target halted due to debug-request, current mode: Thread 
     xPSR: 0x01000000 pc: 0x080027f8 msp: 0x20004ffc
 
+    monitor mdw 0xE000ED14  Configuration and control register (SCB_CCR)
+    0xe000ed14: 00000000 
+
