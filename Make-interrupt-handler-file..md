@@ -12,7 +12,6 @@ The default fault exception handlers we have not call default handler, (infiniti
 		/* Let fast clear the div zero trap !! The blink remain, but the program 
 		 * runing continue. */
 		SCB->CCR &= ~SCB_CCR_DIV_0_TRP;
-		/* clear divby zero flag. */
 	} else
 	{	/* else Reset (for example...) */
 		SCB->AIRCR |= SCB_AIRCR_SYSRESETREQ_Msk;
