@@ -18,6 +18,12 @@ The default fault exception handlers we have not call default handler, (infiniti
 	}
        }
 
+# Enable trap of divide by zero.
+In main program:
+
+     	/* Enable the DIVZERO exception. */
+        SCB->CCR |= SCB_CCR_DIV_0_TRP;
+
 # We try it the divide by zero. 
 Write the little "amazing" program below to try the error exception:
 
