@@ -2,4 +2,4 @@
 ![ConnectSDCard](https://github.com/bekeband/images/blob/master/ConnectSDCard.JPG?raw=true)
 
 The connecting table:
-***** Port ****** Function 
+______ Port _____ Function 
