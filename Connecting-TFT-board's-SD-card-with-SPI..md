@@ -129,5 +129,4 @@ Connections:
 </p>
 </body>
 </html>
-
 We will not use the ATM32 SPI port NSS features, instead of we will control CS line with the standard I/O commands.
