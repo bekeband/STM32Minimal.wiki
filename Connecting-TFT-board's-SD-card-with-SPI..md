@@ -4,24 +4,7 @@
 Connections:
 
 
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-<head>
-	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
-	<title></title>
-	<meta name="generator" content="LibreOffice 5.0.6.2 (Linux)"/>
-	<meta name="created" content="00:00:00"/>
-	<meta name="changedby" content="András Beke"/>
-	<meta name="changed" content="2017-05-04T09:11:37.308892438"/>
-	<meta name="created" content="2016-04-27T08:20:00.647890023">
-	<meta name="changedby" content="András Beke">
-	<meta name="changed" content="2017-05-04T09:06:51.793964638">
-	<style type="text/css">
-		@page { margin: 2cm }
-		td p { margin-bottom: 0cm; line-height: 120% }
-		p { margin-bottom: 0.25cm; line-height: 120% }
-	</style>
-</head>
+
 <body lang="hu-HU" dir="ltr">
 <p style="margin-bottom: 0cm; line-height: 100%"><br/>
 
